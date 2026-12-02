@@ -1,16 +1,18 @@
 import { Zap } from "lucide-react";
+import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 
 export default function Footer() {
   // Só entra item com destino real. Blog e páginas legais voltam quando existirem.
   const links: Record<string, { label: string; href: string }[]> = {
     Produto: [
-      { label: "Funcionalidades", href: "#features" },
-      { label: "Como Funciona", href: "#how-it-works" },
-      { label: "Casos de Uso", href: "#use-cases" },
-      { label: "Preços", href: "#pricing" },
+      { label: "Funcionalidades", href: "/#features" },
+      { label: "Como Funciona", href: "/#how-it-works" },
+      { label: "Casos de Uso", href: "/#use-cases" },
+      { label: "Preços", href: "/#pricing" },
     ],
+    "Soluções": SOLUTIONS.map((s) => ({ label: s.menuLabel, href: solutionPath(s.slug) })),
     Empresa: [
-      { label: "Contato", href: "#contact" },
+      { label: "Contato", href: "/#contact" },
       { label: "suporte@veronica-ai.com.br", href: "mailto:suporte@veronica-ai.com.br" },
     ],
   };
@@ -18,10 +20,10 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/5 bg-white/[0.01] py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
           {/* Brand */}
           <div className="lg:col-span-2 space-y-4">
-            <a href="#" className="flex items-center gap-2.5">
+            <a href="/" className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center">
                 <Zap className="w-4 h-4 text-white" />
               </div>

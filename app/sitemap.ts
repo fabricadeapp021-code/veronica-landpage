@@ -1,0 +1,9 @@
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
+import { SOLUTIONS, solutionPath } from "@/lib/solutions";
+
+export const dynamic = "force-static";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return ["/", ...SOLUTIONS.map((s) => solutionPath(s.slug))].map((path) => ({ url: `${SITE_URL}${path}` }));
+}

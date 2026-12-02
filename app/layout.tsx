@@ -1,26 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { VeronicaChatProvider } from "@/contexts/veronica-chat-context";
 
 export const metadata: Metadata = {
-  title: "Verônica IA — Funcionários de IA para sua Empresa",
-  description:
-    "Contrate funcionários de IA que atendem seus clientes pelo WhatsApp com memória, workflows, voz e ferramentas integradas. A força de trabalho do futuro, disponível hoje.",
-  keywords: [
-    "AI employees",
-    "WhatsApp AI",
-    "Inteligência Artificial",
-    "Funcionários IA",
-    "Automação empresarial",
-    "Agentes de IA",
-    "Atendimento WhatsApp",
-  ],
-  openGraph: {
-    title: "Verônica IA — Funcionários de IA para sua Empresa",
-    description:
-      "Contrate funcionários de IA que atendem seus clientes pelo WhatsApp com memória, workflows e ferramentas integradas.",
-    type: "website",
-  },
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
 };
 
 export default function RootLayout({

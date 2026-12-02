@@ -8,11 +8,11 @@ const panelLoginUrl =
   "https://frontend-veronica.caprover.veronica-ai.com.br/auth/login";
 
 const navLinks = [
-  { label: "Produto", href: "#features" },
-  { label: "Como Funciona", href: "#how-it-works" },
-  { label: "Casos de Uso", href: "#use-cases" },
-  { label: "Deploy", href: "#deployment" },
-  { label: "Preços", href: "#pricing" },
+  { label: "Produto", href: "/#features" },
+  { label: "Como Funciona", href: "/#how-it-works" },
+  { label: "Casos de Uso", href: "/#use-cases" },
+  { label: "Deploy", href: "/#deployment" },
+  { label: "Preços", href: "/#pricing" },
 ];
 
 export default function Header() {
@@ -36,7 +36,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2.5 group">
+          <a href="/" className="flex items-center gap-2.5 group">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center shadow-lg shadow-brand-500/30 group-hover:shadow-brand-500/50 transition-shadow">
               <Zap className="w-4 h-4 text-white" />
             </div>
