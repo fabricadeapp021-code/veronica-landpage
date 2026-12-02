@@ -32,7 +32,7 @@ export default function VeronicaChat() {
   }
 
   return (
-    <div className="relative w-full max-w-[380px] lg:max-w-[420px]">
+    <div className="relative w-full max-w-[420px]">
       <div className="overflow-hidden rounded-xl border border-line bg-white shadow-lg">
         <div className="flex items-center justify-between bg-ink px-4 py-3">
           <div className="flex items-center gap-3">
@@ -49,7 +49,7 @@ export default function VeronicaChat() {
 
         <div
           ref={messagesContainerRef}
-          className="h-[310px] space-y-3 overflow-y-auto bg-paper px-3 py-4"
+          className="h-[345px] space-y-3 overflow-y-auto bg-paper px-3 py-4"
         >
           {messages.map((message, index) => (
             <div

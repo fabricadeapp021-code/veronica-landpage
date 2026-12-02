@@ -1,16 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import VeronicaChat from "./VeronicaChat";
+import { useVeronicaChat } from "@/contexts/veronica-chat-context";
 
 export default function VeronicaChatBubble() {
-  const [isOpen, setIsOpen] = useState(false);
+  const { isOpen, setIsOpen } = useVeronicaChat();
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {isOpen && (
-        <div className="max-h-[85vh] overflow-y-auto">
+        <div className="max-h-[calc(100dvh-7rem)] w-[min(420px,calc(100vw-2.5rem))] overflow-y-auto">
           <VeronicaChat />
         </div>
       )}

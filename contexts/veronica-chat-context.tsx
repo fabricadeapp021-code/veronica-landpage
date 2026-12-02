@@ -41,6 +41,8 @@ const initialMessages: ChatMessage[] = [
 ];
 
 type VeronicaChatContextValue = {
+  isOpen: boolean;
+  setIsOpen: Dispatch<SetStateAction<boolean>>;
   messages: ChatMessage[];
   input: string;
   setInput: (value: string) => void;
@@ -56,6 +58,7 @@ const VeronicaChatContext = createContext<VeronicaChatContextValue | null>(null)
 
 export function VeronicaChatProvider({ children }: { children: ReactNode }) {
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
+  const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState("");
@@ -196,6 +199,8 @@ export function VeronicaChatProvider({ children }: { children: ReactNode }) {
   }
 
   const value: VeronicaChatContextValue = {
+    isOpen,
+    setIsOpen,
     messages,
     input,
     setInput,
