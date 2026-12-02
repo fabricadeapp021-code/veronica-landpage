@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ShoppingBag, Stethoscope, Building2, GraduationCap, Car, Home } from "lucide-react";
+import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 
 const useCases = [
   {
@@ -181,6 +182,18 @@ export default function UseCases() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="mt-12 flex flex-wrap justify-center gap-3">
+          {SOLUTIONS.map((item) => (
+            <a
+              key={item.slug}
+              href={solutionPath(item.slug)}
+              className="glass rounded-xl px-4 py-3 text-sm font-medium text-gray-300 transition-colors hover:text-white"
+            >
+              {item.menuLabel} →
+            </a>
+          ))}
         </div>
       </div>
     </section>
