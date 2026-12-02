@@ -102,7 +102,7 @@ export default function Hero() {
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-white/10 hover:border-brand-500/40 text-gray-300 hover:text-white font-semibold transition-all"
               >
                 <MessageCircle className="w-4 h-4 text-green-400" />
-                Ver demo no WhatsApp
+                Ver como funciona
               </a>
             </div>
 
@@ -120,7 +120,7 @@ export default function Hero() {
                 ))}
               </div>
               <p className="text-gray-400 text-sm">
-                <span className="text-white font-semibold">+200 empresas</span> já usam Venorica AI
+                <span className="text-white font-semibold">+200 empresas</span> já usam Verônica IA
               </p>
             </div>
 

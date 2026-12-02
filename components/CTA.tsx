@@ -48,7 +48,7 @@ export default function CTA() {
     setFormError("");
     void sendMessage(
       `Olá! Sou de ${company} e quero um agente de IA para: ${role}. Meu WhatsApp é ${visitor.contact}.`,
-    ).then(() => setSubmitted(true));
+    ).then((delivered) => setSubmitted(delivered));
   }
 
   return (
@@ -75,8 +75,8 @@ export default function CTA() {
             <span className="gradient-text">seu primeiro funcionário de IA?</span>
           </h2>
           <p className="text-gray-400 text-xl leading-relaxed max-w-2xl mx-auto">
-            Fale com nossa equipe pelo WhatsApp. Em menos de 24h, seu agente
-            já pode estar atendendo seus clientes.
+            Conte o que você precisa. A Verônica, nossa atendente de IA, responde
+            na hora, aqui mesmo no site.
           </p>
         </div>
 
@@ -89,7 +89,7 @@ export default function CTA() {
               <CheckCircle2 className="h-10 w-10 text-green-400" />
               <p className="text-white font-semibold">Pedido enviado!</p>
               <p className="text-gray-400 text-sm max-w-sm">
-                A Veronica já está te respondendo. Abra o chat no ícone{" "}
+                A Verônica já está te respondendo. Abra o chat no ícone{" "}
                 <MessageCircle className="inline h-4 w-4 text-brand-400" /> no canto da tela
                 para continuar a conversa.
               </p>
@@ -166,7 +166,7 @@ export default function CTA() {
               </button>
 
               <p className="text-gray-500 text-xs text-center">
-                Sem compromisso. Nossa equipe entra em contato em até 2 horas.
+                Sem compromisso. A Verônica responde na hora, pelo chat do site.
               </p>
             </form>
           )}
@@ -178,7 +178,6 @@ export default function CTA() {
             "Setup em 24h",
             "Suporte em português",
             "Sem contrato de fidelidade",
-            "Dados no Brasil",
           ].map((badge) => (
             <div key={badge} className="flex items-center gap-1.5 text-gray-400 text-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-green-400" />

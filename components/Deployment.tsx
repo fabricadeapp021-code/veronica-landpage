@@ -9,7 +9,7 @@ const options = [
     gradient: "from-brand-600 to-accent-600",
     glow: "rgba(99,102,241,0.2)",
     description:
-      "Comece em minutos. A Venorica AI cuida de infraestrutura, escala, backups e atualizações — você só contrata seus agentes.",
+      "Comece em minutos. A Verônica IA cuida de infraestrutura, escala, backups e atualizações — você só contrata seus agentes.",
     points: [
       "Deploy em segundos, sem DevOps",
       "Atualizações e patches automáticos",
@@ -41,7 +41,7 @@ const options = [
     gradient: "from-orange-500 to-amber-600",
     glow: "rgba(245,158,11,0.2)",
     description:
-      "Instalamos a Venorica AI diretamente na sua conta de cloud. A titularidade da infraestrutura é sua — nós cuidamos da operação.",
+      "Instalamos a Verônica IA diretamente na sua conta de cloud. A titularidade da infraestrutura é sua — nós cuidamos da operação.",
     points: [
       "Deploy na sua conta AWS, GCP, Azure ou Hetzner",
       "Você mantém billing e governança da conta",

@@ -3,6 +3,10 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Zap } from "lucide-react";
 
+const panelLoginUrl =
+  process.env.NEXT_PUBLIC_PANEL_LOGIN_URL ||
+  "https://frontend-veronica.caprover.veronica-ai.com.br/auth/login";
+
 const navLinks = [
   { label: "Produto", href: "#features" },
   { label: "Como Funciona", href: "#how-it-works" },
@@ -37,8 +41,8 @@ export default function Header() {
               <Zap className="w-4 h-4 text-white" />
             </div>
             <span className="font-bold text-lg tracking-tight">
-              <span className="text-white">Venorica</span>
-              <span className="gradient-text"> AI</span>
+              <span className="text-white">Verônica</span>
+              <span className="gradient-text"> IA</span>
             </span>
           </a>
 
@@ -58,7 +62,7 @@ export default function Header() {
           {/* CTA */}
           <div className="hidden md:flex items-center gap-3">
             <a
-              href="#contact"
+              href={panelLoginUrl}
               className="text-sm text-gray-400 hover:text-white transition-colors font-medium"
             >
               Entrar
@@ -99,6 +103,12 @@ export default function Header() {
             className="block w-full text-center px-4 py-2.5 rounded-lg bg-brand-600 text-white text-sm font-semibold mt-2"
           >
             Começar Agora
+          </a>
+          <a
+            href={panelLoginUrl}
+            className="block text-center text-gray-400 hover:text-white py-2 text-sm font-medium"
+          >
+            Entrar
           </a>
         </div>
       )}

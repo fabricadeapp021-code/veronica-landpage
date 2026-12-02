@@ -36,7 +36,7 @@ const initialMessages: ChatMessage[] = [
   {
     role: "assistant",
     content:
-      "Oi, eu sou a Veronica. Posso te mostrar como a Venorica AI coloca funcionarios de IA para atender, vender e operar 24/7.",
+      "Oi, eu sou a Verônica. Posso te mostrar como a Verônica IA coloca funcionários de IA para atender, vender e operar 24/7.",
   },
 ];
 
@@ -48,7 +48,8 @@ type VeronicaChatContextValue = {
   error: string;
   visitor: Visitor;
   setVisitor: Dispatch<SetStateAction<Visitor>>;
-  sendMessage: (text: string) => Promise<void>;
+  /** true só quando a API respondeu de verdade; falha vira `error` e devolve false. */
+  sendMessage: (text: string) => Promise<boolean>;
 };
 
 const VeronicaChatContext = createContext<VeronicaChatContextValue | null>(null);
@@ -85,9 +86,9 @@ export function VeronicaChatProvider({ children }: { children: ReactNode }) {
     [visitor],
   );
 
-  async function sendMessage(text: string) {
+  async function sendMessage(text: string): Promise<boolean> {
     const message = text.trim();
-    if (!message || isSending) return;
+    if (!message || isSending) return false;
 
     const nextMessages: ChatMessage[] = [...messages, { role: "user", content: message }];
     setMessages(nextMessages);
@@ -108,9 +109,10 @@ export function VeronicaChatProvider({ children }: { children: ReactNode }) {
       });
 
       if (!response.ok || !response.body) {
-        throw new Error("A Veronica nao conseguiu responder agora.");
+        throw new Error("A Verônica não conseguiu responder agora.");
       }
 
+      let completed = false;
       const reader = response.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
@@ -164,6 +166,7 @@ export function VeronicaChatProvider({ children }: { children: ReactNode }) {
             if (event.type === "token" && typeof event.delta === "string" && event.delta) {
               appendToken(event.delta);
             } else if (event.type === "complete") {
+              completed = true;
               finalizeReply(event.reply);
             } else if (event.type === "error") {
               throw new Error(event.error || "Erro ao processar mensagem.");
@@ -174,16 +177,19 @@ export function VeronicaChatProvider({ children }: { children: ReactNode }) {
           }
         }
       }
+      if (!completed) throw new Error("A conexão caiu antes da resposta. Tente de novo.");
+      return true;
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Falha ao falar com a Veronica.");
+      setError(err instanceof Error ? err.message : "Falha ao falar com a Verônica.");
       setMessages((current) => [
         ...current,
         {
           role: "assistant",
           content:
-            "Tive uma instabilidade agora. Deixe seu contato e eu encaminho para o time humano da Venorica.",
+            "Tive uma instabilidade agora. Deixe seu contato e eu encaminho para o time humano da Verônica IA.",
         },
       ]);
+      return false;
     } finally {
       setIsSending(false);
     }

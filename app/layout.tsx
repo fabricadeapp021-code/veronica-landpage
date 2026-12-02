@@ -3,7 +3,7 @@ import "./globals.css";
 import { VeronicaChatProvider } from "@/contexts/veronica-chat-context";
 
 export const metadata: Metadata = {
-  title: "Venorica AI — Funcionários de IA para sua Empresa",
+  title: "Verônica IA — Funcionários de IA para sua Empresa",
   description:
     "Contrate funcionários de IA que atendem seus clientes pelo WhatsApp com memória, workflows, voz e ferramentas integradas. A força de trabalho do futuro, disponível hoje.",
   keywords: [
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "Atendimento WhatsApp",
   ],
   openGraph: {
-    title: "Venorica AI — Funcionários de IA para sua Empresa",
+    title: "Verônica IA — Funcionários de IA para sua Empresa",
     description:
       "Contrate funcionários de IA que atendem seus clientes pelo WhatsApp com memória, workflows e ferramentas integradas.",
     type: "website",

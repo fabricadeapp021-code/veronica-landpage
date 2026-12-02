@@ -17,7 +17,7 @@ export default function VeronicaChatBubble() {
       <button
         onClick={() => setIsOpen((current) => !current)}
         className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-accent-600 text-white shadow-2xl shadow-brand-600/40 transition hover:-translate-y-0.5"
-        aria-label={isOpen ? "Fechar chat da Veronica" : "Conversar com a Veronica"}
+        aria-label={isOpen ? "Fechar chat da Verônica" : "Conversar com a Verônica"}
       >
         {isOpen ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
       </button>
