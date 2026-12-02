@@ -31,12 +31,10 @@ const others = [
 
 export default function Showcase() {
   return (
-    <section id="exemplo" className="py-16 lg:py-24">
+    <section id="exemplo" className="bg-gradient-to-b from-paper from-[20rem] to-white to-[20rem] pb-16 lg:pb-24">
       <div className="wrap">
-        <h2 className="h2 max-w-3xl">O cliente vê uma conversa. Sua empresa recebe o trabalho feito.</h2>
-        <p className="mt-4 text-ink-soft">Exemplo ilustrativo de um atendimento em uma imobiliária.</p>
-
-        <div className="mt-10 overflow-hidden rounded-lg border border-line">
+        <h2 className="sr-only">Exemplo de atendimento em uma imobiliária</h2>
+        <div className="overflow-hidden rounded-lg border border-line bg-white shadow-lg">
           <div className="grid md:grid-cols-2">
             <div className="flex items-center gap-3 bg-wa-dark px-4 py-3 text-white sm:px-6">
               <Image src="/agents/ranny.jpg" alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover object-top" />
@@ -63,9 +61,12 @@ export default function Showcase() {
             ))}
           </ol>
         </div>
-        <a href={solutionPath("imobiliarias")} className="mt-6 inline-block font-semibold text-brand-600 underline underline-offset-4">
-          Ver a solução para imobiliárias
-        </a>
+        <div className="mt-5 flex flex-wrap justify-between gap-x-8 gap-y-2">
+          <p className="text-ink-soft">Exemplo ilustrativo de um atendimento em uma imobiliária.</p>
+          <a href={solutionPath("imobiliarias")} className="font-semibold text-brand-600 underline underline-offset-4">
+            Ver a solução para imobiliárias
+          </a>
+        </div>
 
         <h3 className="mt-16 text-2xl font-bold">O mesmo funciona em outros trabalhos</h3>
         <dl className="mt-6 grid gap-8 md:grid-cols-3">
