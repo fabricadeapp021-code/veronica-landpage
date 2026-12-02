@@ -5,7 +5,7 @@ import { Menu, X, Zap } from "lucide-react";
 
 const panelLoginUrl =
   process.env.NEXT_PUBLIC_PANEL_LOGIN_URL ||
-  "https://frontend-veronica.caprover.veronica-ai.com.br/auth/login";
+  "https://painel.veronica-ai.com.br/auth/login";
 
 const navLinks = [
   { label: "Produto", href: "#features" },
