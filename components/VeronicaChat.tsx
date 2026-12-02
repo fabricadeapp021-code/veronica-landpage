@@ -6,7 +6,7 @@ import MarkdownRenderer from "./MarkdownRenderer";
 import { useVeronicaChat } from "@/contexts/veronica-chat-context";
 
 const quickPrompts = [
-  "Como funciona a Venorica AI?",
+  "Como funciona a Verônica IA?",
   "Quero uma demo",
   "Integra com WhatsApp e CRM?",
 ];
@@ -45,8 +45,8 @@ export default function VeronicaChat() {
               <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#15172a] bg-green-400" />
             </div>
             <div>
-              <p className="text-sm font-bold text-white">Veronica</p>
-              <p className="text-xs text-green-300">Atendente 24/7 da Venorica AI</p>
+              <p className="text-sm font-bold text-white">Verônica</p>
+              <p className="text-xs text-green-300">Atendente 24/7 da Verônica IA</p>
             </div>
           </div>
           <Bot className="h-5 w-5 text-brand-300" />
@@ -70,7 +70,7 @@ export default function VeronicaChat() {
               >
                 {message.role === "assistant" && (
                   <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-300">
-                    Veronica
+                    Verônica
                   </p>
                 )}
                 {message.role === "assistant" ? (
@@ -113,7 +113,7 @@ export default function VeronicaChat() {
             <input
               value={input}
               onChange={(event) => setInput(event.target.value)}
-              placeholder="Pergunte para a Veronica"
+              placeholder="Pergunte para a Verônica"
               className="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#1a1d30] px-3 py-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-brand-400/60"
             />
             <button

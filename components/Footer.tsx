@@ -1,16 +1,24 @@
 import { Zap } from "lucide-react";
 
 export default function Footer() {
-  const links = {
-    Produto: ["Funcionalidades", "Como Funciona", "Integrações", "Segurança", "Roadmap"],
-    Empresa: ["Sobre nós", "Blog", "Carreiras", "Parceiros", "Contato"],
-    Legal: ["Termos de Uso", "Política de Privacidade", "LGPD", "Cookies"],
+  // Só entra item com destino real. Blog e páginas legais voltam quando existirem.
+  const links: Record<string, { label: string; href: string }[]> = {
+    Produto: [
+      { label: "Funcionalidades", href: "#features" },
+      { label: "Como Funciona", href: "#how-it-works" },
+      { label: "Casos de Uso", href: "#use-cases" },
+      { label: "Preços", href: "#pricing" },
+    ],
+    Empresa: [
+      { label: "Contato", href: "#contact" },
+      { label: "suporte@veronica-ai.com.br", href: "mailto:suporte@veronica-ai.com.br" },
+    ],
   };
 
   return (
     <footer className="border-t border-white/5 bg-white/[0.01] py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
           <div className="lg:col-span-2 space-y-4">
             <a href="#" className="flex items-center gap-2.5">
@@ -18,8 +26,8 @@ export default function Footer() {
                 <Zap className="w-4 h-4 text-white" />
               </div>
               <span className="font-bold text-lg tracking-tight">
-                <span className="text-white">Venorica</span>
-                <span className="gradient-text"> AI</span>
+                <span className="text-white">Verônica</span>
+                <span className="gradient-text"> IA</span>
               </span>
             </a>
             <p className="text-gray-500 text-sm leading-relaxed max-w-xs">
@@ -27,18 +35,6 @@ export default function Footer() {
               trabalham pelo WhatsApp, com memória, workflows e integração total
               ao seu negócio.
             </p>
-            <div className="flex gap-3">
-              {/* Social icons placeholder */}
-              {["in", "tw", "ig"].map((s) => (
-                <a
-                  key={s}
-                  href="#"
-                  className="w-8 h-8 rounded-lg glass flex items-center justify-center text-gray-500 hover:text-white hover:border-brand-500/40 transition-colors text-xs font-bold"
-                >
-                  {s}
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Links */}
@@ -47,12 +43,12 @@ export default function Footer() {
               <h4 className="text-white font-semibold text-sm">{category}</h4>
               <ul className="space-y-2.5">
                 {items.map((item) => (
-                  <li key={item}>
+                  <li key={item.label}>
                     <a
-                      href="#"
+                      href={item.href}
                       className="text-gray-500 hover:text-gray-300 text-sm transition-colors"
                     >
-                      {item}
+                      {item.label}
                     </a>
                   </li>
                 ))}
@@ -64,11 +60,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-white/5 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-gray-600 text-xs">
-            © 2025 Venorica AI. Todos os direitos reservados.
-          </p>
-          <p className="text-gray-600 text-xs flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-            Todos os sistemas operacionais · Dados armazenados no Brasil
+            © 2026 Verônica IA. Todos os direitos reservados.
           </p>
         </div>
       </div>
