@@ -30,9 +30,14 @@ export default function CTA() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    const name = visitor.name.trim();
     const company = visitor.company.trim();
     const phoneDigits = visitor.contact.replace(/\D/g, "");
 
+    if (!name) {
+      setFormError("Informe o seu nome.");
+      return;
+    }
     if (!company) {
       setFormError("Informe o nome da sua empresa.");
       return;
@@ -48,7 +53,8 @@ export default function CTA() {
 
     setFormError("");
     void sendMessage(
-      `Olá! Sou de ${company} e quero um agente de IA para: ${role}. Meu WhatsApp é ${visitor.contact}.`,
+      `Olá! Sou ${name}, da empresa ${company}, e quero um agente de IA para: ${role}. Meu WhatsApp é ${visitor.contact}.`,
+      "form",
     ).then((delivered) => setSubmitted(delivered));
   }
 
@@ -75,9 +81,21 @@ export default function CTA() {
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <label className="block space-y-1.5">
+                <span className="font-semibold">Nome</span>
+                <input
+                  type="text"
+                  autoComplete="name"
+                  maxLength={100}
+                  value={visitor.name}
+                  onChange={(e) => setVisitor((v) => ({ ...v, name: e.target.value }))}
+                  className="field"
+                />
+              </label>
+              <label className="block space-y-1.5">
                 <span className="font-semibold">Empresa</span>
                 <input
                   type="text"
+                  maxLength={100}
                   autoComplete="organization"
                   value={visitor.company}
                   onChange={(e) => setVisitor((v) => ({ ...v, company: e.target.value }))}
