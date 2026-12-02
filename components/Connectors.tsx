@@ -15,7 +15,7 @@ export default function Connectors() {
     <section id="integracoes" className="py-16 lg:py-24">
       <div className="wrap grid gap-14 lg:grid-cols-2">
         <div>
-          <h2 className="h2">Trabalha com o que você já usa</h2>
+          <h2 className="h2">Integra com o que você usa</h2>
           <dl className="mt-8 divide-y divide-line border-y border-line">
             {groups.map((g) => (
               <div key={g.label} className="py-5">
@@ -26,7 +26,7 @@ export default function Connectors() {
           </dl>
         </div>
         <div>
-          <h2 className="h2">E você continua no controle</h2>
+          <h2 className="h2">Você fica no controle</h2>
           <ul className="mt-8 space-y-6">
             {controls.map((c) => (
               <li key={c.title}>

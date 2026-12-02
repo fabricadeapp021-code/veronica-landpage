@@ -49,7 +49,7 @@ export default function VeronicaChat() {
 
         <div
           ref={messagesContainerRef}
-          className="h-[340px] space-y-3 overflow-y-auto bg-paper px-3 py-4"
+          className="h-[310px] space-y-3 overflow-y-auto bg-paper px-3 py-4"
         >
           {messages.map((message, index) => (
             <div
@@ -72,6 +72,23 @@ export default function VeronicaChat() {
             </div>
           ))}
 
+          {messages.length === 1 && (
+            <div className="space-y-2 pt-2">
+              <p className="text-sm text-ink-soft">Comece por uma pergunta:</p>
+              {quickPrompts.map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  onClick={() => void sendMessage(prompt)}
+                  disabled={isSending}
+                  className="block w-full rounded-md border border-brand-600 bg-white px-4 py-2.5 text-left text-sm font-semibold text-brand-600 transition-colors hover:bg-brand-600 hover:text-white disabled:opacity-60"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+          )}
+
           {/* Some assim que o primeiro pedaço de texto chega (streaming real) — a
               última mensagem já vira a resposta da Veronica sendo escrita ao vivo,
               em vez de continuar mostrando "digitando" por cima dela. */}
@@ -86,19 +103,6 @@ export default function VeronicaChat() {
         </div>
 
         <div className="border-t border-line bg-white p-3">
-          <div className="mb-3 flex flex-wrap gap-2">
-            {quickPrompts.map((prompt) => (
-              <button
-                key={prompt}
-                onClick={() => void sendMessage(prompt)}
-                disabled={isSending}
-                className="rounded-full border border-line px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-brand-600 hover:text-brand-600 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {prompt}
-              </button>
-            ))}
-          </div>
-
           <form onSubmit={handleSubmit} className="flex items-center gap-2">
             <input
               value={input}

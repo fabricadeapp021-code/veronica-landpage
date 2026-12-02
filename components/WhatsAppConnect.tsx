@@ -4,6 +4,8 @@ const steps = [
   { title: "Ligue o agente", text: "Defina o que ele faz, o que não faz e quando deve chamar uma pessoa." },
 ];
 
+const path = ["Seu cliente", "API oficial da Meta", "Agente de IA", "Sua equipe"];
+
 export default function WhatsAppConnect() {
   return (
     <section id="whatsapp" className="bg-wa-dark py-16 text-white lg:py-24">
@@ -14,6 +16,14 @@ export default function WhatsAppConnect() {
             A conta fica em nome da sua empresa, e o consumo de mensagens é pago direto à Meta.
             Para iniciar uma conversa, usamos modelos de mensagem aprovados por ela.
           </p>
+          <ol aria-label="Caminho da mensagem" className="flex flex-col gap-2 pt-3 sm:flex-row sm:items-stretch">
+            {path.map((p, i) => (
+              <li key={p} className="flex flex-1 flex-col items-center gap-2 sm:flex-row">
+                <span className={`flex w-full items-center justify-center rounded-md px-2 py-3 text-center text-sm font-bold leading-tight text-ink sm:h-full ${p === "Agente de IA" ? "bg-sun" : "bg-white"}`}>{p}</span>
+                {i < path.length - 1 && <span aria-hidden className="rotate-90 sm:rotate-0">→</span>}
+              </li>
+            ))}
+          </ol>
         </div>
         <ol className="divide-y divide-white/30 border-y border-white/30">
           {steps.map((s, i) => (

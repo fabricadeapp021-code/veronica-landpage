@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 
 // Conversa ilustrativa. Cada ação da direita precisa existir no produto.
@@ -32,13 +33,16 @@ export default function Showcase() {
   return (
     <section id="exemplo" className="py-16 lg:py-24">
       <div className="wrap">
-        <h2 className="h2 max-w-2xl">O cliente vê uma conversa. Sua empresa recebe o trabalho feito.</h2>
+        <h2 className="h2 max-w-3xl">O cliente vê uma conversa. Sua empresa recebe o trabalho feito.</h2>
         <p className="mt-4 text-ink-soft">Exemplo ilustrativo de um atendimento em uma imobiliária.</p>
 
         <div className="mt-10 overflow-hidden rounded-lg border border-line">
-          <div className="hidden grid-cols-2 text-sm font-semibold md:grid">
-            <p className="bg-wa-dark px-6 py-3 text-white">No WhatsApp do cliente</p>
-            <p className="bg-ink px-6 py-3 text-white">O que o agente fez</p>
+          <div className="grid md:grid-cols-2">
+            <div className="flex items-center gap-3 bg-wa-dark px-4 py-3 text-white sm:px-6">
+              <Image src="/agents/ranny.jpg" alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover object-top" />
+              <p className="leading-tight"><strong>Ranny</strong><br /><span className="text-sm">Agente de IA no WhatsApp</span></p>
+            </div>
+            <p className="hidden items-center bg-ink px-6 text-lg font-bold text-white md:flex">O que ela fez</p>
           </div>
           <ol>
             {turns.map((t) => (
@@ -64,15 +68,15 @@ export default function Showcase() {
         </a>
 
         <h3 className="mt-16 text-2xl font-bold">O mesmo funciona em outros trabalhos</h3>
-        <dl className="mt-6 divide-y divide-line border-y border-line">
+        <dl className="mt-6 grid gap-8 md:grid-cols-3">
           {others.map((o) => {
             const solution = SOLUTIONS.find((s) => s.slug === o.slug);
             return (
-              <div key={o.title} className="grid gap-1 py-5 sm:grid-cols-[12rem_1fr_auto] sm:gap-6">
-                <dt className="font-bold">{o.title}</dt>
-                <dd className="text-ink-soft">{o.text}</dd>
+              <div key={o.title} className="border-t-2 border-ink pt-4">
+                <dt className="text-lg font-bold">{o.title}</dt>
+                <dd className="mt-1 text-ink-soft">{o.text}</dd>
                 {solution && (
-                  <dd>
+                  <dd className="mt-3">
                     <a href={solutionPath(solution.slug)} aria-label={`Saiba mais: ${solution.menuLabel}`} className="font-semibold text-brand-600 underline underline-offset-4">
                       Saiba mais
                     </a>

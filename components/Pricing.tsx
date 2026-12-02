@@ -70,7 +70,7 @@ export default function Pricing() {
         </p>
         <div className="mt-10 grid border border-line lg:grid-cols-3">
           {plans.map((plan) => (
-            <div key={plan.name} className={`flex flex-col border-line p-7 max-lg:border-b lg:border-r ${plan.highlight ? "bg-brand-50" : ""}`}>
+            <div key={plan.name} className={`flex flex-col border-line p-7 max-lg:border-b max-lg:last:border-b-0 lg:border-r lg:last:border-r-0 ${plan.highlight ? "bg-brand-50" : ""}`}>
               <h3 className="text-lg font-bold">
                 {plan.name}
                 {plan.badge && <span className="ml-3 bg-sun px-2 py-0.5 text-sm">{plan.badge}</span>}
