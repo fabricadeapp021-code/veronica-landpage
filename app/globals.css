@@ -18,8 +18,8 @@ html {
 
 @layer components {
   .wrap { @apply mx-auto max-w-6xl px-5 sm:px-8; }
-  .h2 { @apply text-balance text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl; }
-  .btn { @apply inline-flex items-center justify-center rounded-md bg-brand-600 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-700; }
-  .btn-line { @apply inline-flex items-center justify-center rounded-md border border-ink px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-ink hover:text-white; }
+  .h2 { @apply text-balance text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl; }
+  .btn { @apply inline-flex items-center justify-center rounded-full bg-ink px-7 py-3.5 font-semibold text-white transition-colors hover:bg-brand-600; }
+  .btn-line { @apply inline-flex items-center justify-center rounded-full border border-ink/25 bg-white px-7 py-3.5 font-semibold text-ink transition-colors hover:bg-ink hover:text-white; }
   .field { @apply w-full rounded-md border border-line bg-white px-4 py-3 text-ink placeholder:text-ink-soft; }
 }

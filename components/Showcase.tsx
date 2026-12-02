@@ -31,10 +31,10 @@ const others = [
 
 export default function Showcase() {
   return (
-    <section id="exemplo" className="bg-gradient-to-b from-paper from-[20rem] to-white to-[20rem] pb-16 lg:pb-24">
+    <section id="exemplo" className="py-16 lg:py-24">
       <div className="wrap">
-        <h2 className="sr-only">Exemplo de atendimento em uma imobiliária</h2>
-        <div className="overflow-hidden rounded-lg border border-line bg-white shadow-lg">
+        <h2 className="h2 max-w-3xl">O cliente vê uma conversa. Sua empresa recebe o trabalho feito.</h2>
+        <div className="mt-10 overflow-hidden rounded-2xl border border-line bg-white">
           <div className="grid md:grid-cols-2">
             <div className="flex items-center gap-3 bg-wa-dark px-4 py-3 text-white sm:px-6">
               <Image src="/agents/ranny.jpg" alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover object-top" />

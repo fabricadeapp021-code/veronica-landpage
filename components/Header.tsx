@@ -20,15 +20,15 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white">
+    <header className="fixed inset-x-0 top-0 z-50 bg-paper">
       <div className="wrap flex h-16 items-center justify-between">
         <a href="/"><Logo /></a>
-        <nav aria-label="Principal" className="hidden gap-7 lg:flex">
+        <nav aria-label="Principal" className="hidden gap-8 text-[0.95rem] lg:flex">
           {navLinks.map((l) => <a key={l.href} href={l.href} className="font-medium hover:text-brand-600">{l.label}</a>)}
         </nav>
         <div className="hidden items-center gap-5 lg:flex">
           <a href={panelLoginUrl} className="font-medium hover:text-brand-600">Entrar</a>
-          <a href="#contact" className="btn !px-4 !py-2">Pedir demonstração</a>
+          <a href="#contact" className="btn !px-5 !py-2.5 text-sm">Pedir demonstração</a>
         </div>
         <button type="button" className="p-2 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Fechar menu" : "Abrir menu"}>
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
