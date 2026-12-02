@@ -49,7 +49,7 @@ type VeronicaChatContextValue = {
   visitor: Visitor;
   setVisitor: Dispatch<SetStateAction<Visitor>>;
   /** true só quando a API respondeu de verdade; falha vira `error` e devolve false. */
-  sendMessage: (text: string) => Promise<boolean>;
+  sendMessage: (text: string, source?: "form") => Promise<boolean>;
 };
 
 const VeronicaChatContext = createContext<VeronicaChatContextValue | null>(null);
@@ -86,7 +86,7 @@ export function VeronicaChatProvider({ children }: { children: ReactNode }) {
     [visitor],
   );
 
-  async function sendMessage(text: string): Promise<boolean> {
+  async function sendMessage(text: string, source?: "form"): Promise<boolean> {
     const message = text.trim();
     if (!message || isSending) return false;
 
@@ -104,6 +104,8 @@ export function VeronicaChatProvider({ children }: { children: ReactNode }) {
           message,
           sessionId,
           visitor: visitorPayload,
+          // Só o formulário manda: a API garante o card do lead no CRM.
+          source,
           history: nextMessages.slice(-8),
         }),
       });

@@ -29,9 +29,14 @@ export default function CTA() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    const name = visitor.name.trim();
     const company = visitor.company.trim();
     const phoneDigits = visitor.contact.replace(/\D/g, "");
 
+    if (!name) {
+      setFormError("Informe o seu nome.");
+      return;
+    }
     if (!company) {
       setFormError("Informe o nome da sua empresa.");
       return;
@@ -47,7 +52,8 @@ export default function CTA() {
 
     setFormError("");
     void sendMessage(
-      `Olá! Sou de ${company} e quero um agente de IA para: ${role}. Meu WhatsApp é ${visitor.contact}.`,
+      `Olá! Sou ${name}, da empresa ${company}, e quero um agente de IA para: ${role}. Meu WhatsApp é ${visitor.contact}.`,
+      "form",
     ).then((delivered) => setSubmitted(delivered));
   }
 
@@ -109,6 +115,18 @@ export default function CTA() {
               <div className="space-y-3">
                 <input
                   type="text"
+                  autoComplete="name"
+                  maxLength={100}
+                  value={visitor.name}
+                  onChange={(event) =>
+                    setVisitor((current) => ({ ...current, name: event.target.value }))
+                  }
+                  placeholder="Seu nome"
+                  className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-brand-500/50 transition-colors"
+                />
+                <input
+                  type="text"
+                  maxLength={100}
                   value={visitor.company}
                   onChange={(event) =>
                     setVisitor((current) => ({ ...current, company: event.target.value }))
