@@ -1,5 +1,3 @@
-import { CheckCircle2, Zap } from "lucide-react";
-
 const plans = [
   {
     name: "Starter",
@@ -64,87 +62,30 @@ const plans = [
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="py-16 lg:py-24 relative">
-      <div className="glow-orb w-[500px] h-[500px] bg-brand-600 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ opacity: 0.08 }} />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center space-y-4 mb-16">
-          <p className="text-brand-400 text-sm font-semibold uppercase tracking-widest">
-            Preços
-          </p>
-          <h2 className="text-4xl sm:text-5xl font-black text-white leading-tight">
-            Pague por agente,
-            <br />
-            <span className="gradient-text">não por seat humano</span>
-          </h2>
-          <p className="text-gray-400 text-lg max-w-xl mx-auto">
-            Um funcionário de IA custa menos que um colaborador CLT e trabalha
-            24/7 sem férias, licença ou 13º.
-          </p>
-        </div>
-
-        {/* Plans grid */}
-        <div className="grid lg:grid-cols-3 gap-6 items-start">
+    <section id="pricing" className="py-16 lg:py-24">
+      <div className="wrap">
+        <h2 className="h2">Preços</h2>
+        <p className="mt-4 max-w-2xl text-lg text-ink-soft">
+          O plano cobre a plataforma. O consumo de IA é pago direto ao seu provedor, com a sua chave.
+        </p>
+        <div className="mt-10 grid border border-line lg:grid-cols-3">
           {plans.map((plan) => (
-            <div
-              key={plan.name}
-              className={`relative rounded-2xl p-6 space-y-6 flex flex-col ${
-                plan.highlight
-                  ? "bg-gradient-to-b from-brand-600/20 to-accent-600/10 border-2 border-brand-500/60 shadow-2xl shadow-brand-500/20"
-                  : "glass border border-white/8"
-              }`}
-            >
-              {plan.badge && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-bold shadow-lg">
-                    <Zap className="w-3 h-3" />
-                    {plan.badge}
-                  </span>
-                </div>
-              )}
-
-              <div>
-                <h3 className="text-white font-bold text-lg">{plan.name}</h3>
-                <div className="flex items-baseline gap-1 mt-2">
-                  <span className="text-4xl font-black text-white">{plan.price}</span>
-                  <span className="text-gray-400 text-sm">{plan.period}</span>
-                </div>
-                <p className="text-gray-400 text-sm mt-2 leading-relaxed">
-                  {plan.description}
-                </p>
-              </div>
-
-              <ul className="space-y-2.5 flex-1">
-                {plan.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5 text-sm text-gray-300">
-                    <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${plan.highlight ? "text-brand-400" : "text-gray-500"}`} />
-                    {feat}
-                  </li>
-                ))}
+            <div key={plan.name} className={`flex flex-col border-line p-7 max-lg:border-b lg:border-r ${plan.highlight ? "bg-brand-50" : ""}`}>
+              <h3 className="text-lg font-bold">
+                {plan.name}
+                {plan.badge && <span className="ml-3 bg-sun px-2 py-0.5 text-sm">{plan.badge}</span>}
+              </h3>
+              <p className="mt-3 text-3xl font-extrabold">
+                {plan.price}<span className="text-base font-normal text-ink-soft">{plan.period}</span>
+              </p>
+              <p className="mt-2 text-ink-soft">{plan.description}</p>
+              <ul className="my-6 flex-1 list-disc space-y-2 pl-5">
+                {plan.features.map((f) => <li key={f}>{f}</li>)}
               </ul>
-
-              <a
-                href="#contact"
-                className={`block text-center px-5 py-3 rounded-xl font-semibold text-sm transition-all ${
-                  plan.highlight
-                    ? "bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-600/30 hover:-translate-y-0.5"
-                    : "border border-white/15 hover:border-brand-500/40 text-gray-300 hover:text-white"
-                }`}
-              >
-                {plan.cta}
-              </a>
+              <a href="#contact" className={plan.highlight ? "btn" : "btn-line"}>{plan.cta}</a>
             </div>
           ))}
         </div>
-
-        {/* Comparison note */}
-        <p className="text-center text-gray-500 text-sm mt-10">
-          Comparativo: um atendente CLT custa em média{" "}
-          <span className="text-white font-semibold">R$ 3.500/mês</span> e atende{" "}
-          <span className="text-white font-semibold">~50 clientes/dia</span>. Nosso agente
-          atende <span className="text-white font-semibold">ilimitados clientes, 24h por dia.</span>
-        </p>
       </div>
     </section>
   );

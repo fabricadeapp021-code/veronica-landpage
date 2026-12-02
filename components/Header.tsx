@@ -1,116 +1,46 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Menu, X, Zap } from "lucide-react";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import Logo from "./Logo";
 
 const panelLoginUrl =
   process.env.NEXT_PUBLIC_PANEL_LOGIN_URL ||
   "https://frontend-veronica.caprover.veronica-ai.com.br/auth/login";
 
 const navLinks = [
-  { label: "Produto", href: "/#features" },
-  { label: "Como Funciona", href: "/#how-it-works" },
-  { label: "Casos de Uso", href: "/#use-cases" },
-  { label: "Deploy", href: "/#deployment" },
+  { label: "Exemplo", href: "/#exemplo" },
+  { label: "WhatsApp", href: "/#whatsapp" },
+  { label: "Agentes", href: "/#agentes" },
+  { label: "Imobiliárias", href: "/solucoes/imobiliarias/" },
   { label: "Preços", href: "/#pricing" },
 ];
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const [open, setOpen] = useState(false);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#08080f]/90 backdrop-blur-xl border-b border-white/5"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <a href="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center shadow-lg shadow-brand-500/30 group-hover:shadow-brand-500/50 transition-shadow">
-              <Zap className="w-4 h-4 text-white" />
-            </div>
-            <span className="font-bold text-lg tracking-tight">
-              <span className="text-white">Verônica</span>
-              <span className="gradient-text"> IA</span>
-            </span>
-          </a>
-
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm text-gray-400 hover:text-white transition-colors font-medium"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            <a
-              href={panelLoginUrl}
-              className="text-sm text-gray-400 hover:text-white transition-colors font-medium"
-            >
-              Entrar
-            </a>
-            <a
-              href="#contact"
-              className="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition-all hover:shadow-lg hover:shadow-brand-500/30"
-            >
-              Começar Agora
-            </a>
-          </div>
-
-          {/* Mobile menu button */}
-          <button
-            className="md:hidden text-gray-400 hover:text-white"
-            onClick={() => setMobileOpen(!mobileOpen)}
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white">
+      <div className="wrap flex h-16 items-center justify-between">
+        <a href="/"><Logo /></a>
+        <nav aria-label="Principal" className="hidden gap-7 lg:flex">
+          {navLinks.map((l) => <a key={l.href} href={l.href} className="font-medium hover:text-brand-600">{l.label}</a>)}
+        </nav>
+        <div className="hidden items-center gap-5 lg:flex">
+          <a href={panelLoginUrl} className="font-medium hover:text-brand-600">Entrar</a>
+          <a href="#contact" className="btn !px-4 !py-2">Pedir demonstração</a>
         </div>
+        <button type="button" className="p-2 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Fechar menu" : "Abrir menu"}>
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
       </div>
-
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="md:hidden bg-[#0d0d1f] border-t border-white/5 px-4 py-4 space-y-3">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="block text-gray-400 hover:text-white py-2 text-sm font-medium"
-            >
-              {link.label}
-            </a>
+      {open && (
+        <nav aria-label="Menu" className="wrap flex flex-col gap-1 border-t border-line bg-white py-4 lg:hidden">
+          {[...navLinks, { label: "Entrar", href: panelLoginUrl }].map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-2.5 font-medium">{l.label}</a>
           ))}
-          <a
-            href="#contact"
-            className="block w-full text-center px-4 py-2.5 rounded-lg bg-brand-600 text-white text-sm font-semibold mt-2"
-          >
-            Começar Agora
-          </a>
-          <a
-            href={panelLoginUrl}
-            className="block text-center text-gray-400 hover:text-white py-2 text-sm font-medium"
-          >
-            Entrar
-          </a>
-        </div>
+          <a href="#contact" onClick={() => setOpen(false)} className="btn mt-2">Pedir demonstração</a>
+        </nav>
       )}
     </header>
   );
