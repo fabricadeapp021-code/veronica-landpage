@@ -2,133 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
-:root {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 8, 8, 20;
-  --background-end-rgb: 8, 8, 20;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: rgb(var(--background-start-rgb));
-  font-family: 'Inter', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #0a0a1a;
-}
-::-webkit-scrollbar-thumb {
-  background: #4f46e5;
-  border-radius: 3px;
+@layer base {
+  p { @apply text-pretty; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-brand-600; }
 }
 
-/* Grid pattern */
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
-  background-size: 60px 60px;
+@layer components {
+  .wrap { @apply mx-auto max-w-6xl px-5 sm:px-8; }
+  .h2 { @apply text-balance text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl; }
+  .btn { @apply inline-flex items-center justify-center rounded-full bg-ink whitespace-nowrap px-6 py-3.5 font-semibold text-white transition-colors hover:bg-brand-600; }
+  .btn-line { @apply inline-flex items-center justify-center rounded-full border border-ink/25 bg-white whitespace-nowrap px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-ink hover:text-white; }
+  .field { @apply w-full rounded-md border border-line bg-white px-4 py-3 text-ink placeholder:text-ink-soft; }
 }
 
-/* Noise texture */
-.noise::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  opacity: 0.4;
+/* Demonstração do topo: cada passo aparece em sequência. */
+@keyframes demo-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
 }
-
-/* Glow orb */
-.glow-orb {
-  filter: blur(80px);
-  opacity: 0.15;
-  border-radius: 50%;
-  position: absolute;
-  pointer-events: none;
+.demo-step { opacity: 0; animation: demo-in 0.5s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .demo-step { opacity: 1; animation: none; }
 }
-
-/* WhatsApp green */
-.whatsapp-green {
-  color: #25D366;
-}
-.bg-whatsapp {
-  background-color: #25D366;
-}
-
-/* Glass card */
-.glass {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-}
-
-.glass-hover {
-  transition: all 0.3s ease;
-}
-.glass-hover:hover {
-  background: rgba(99, 102, 241, 0.08);
-  border-color: rgba(99, 102, 241, 0.3);
-  transform: translateY(-2px);
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #818cf8 0%, #a78bfa 50%, #c084fc 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.gradient-text-green {
-  background: linear-gradient(135deg, #4ade80 0%, #22d3ee 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Marquee */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-100%); }
-}
-
-/* Typing animation */
-.typing-cursor::after {
-  content: '|';
-  animation: blink 1s step-end infinite;
-}
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* Chat bubble entrance */
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(20px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-20px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-.chat-in-right { animation: slideInRight 0.4s ease forwards; }
-.chat-in-left { animation: slideInLeft 0.4s ease forwards; }

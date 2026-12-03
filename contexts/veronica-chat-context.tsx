@@ -41,6 +41,8 @@ const initialMessages: ChatMessage[] = [
 ];
 
 type VeronicaChatContextValue = {
+  isOpen: boolean;
+  setIsOpen: Dispatch<SetStateAction<boolean>>;
   messages: ChatMessage[];
   input: string;
   setInput: (value: string) => void;
@@ -50,12 +52,15 @@ type VeronicaChatContextValue = {
   setVisitor: Dispatch<SetStateAction<Visitor>>;
   /** true só quando a API respondeu de verdade; falha vira `error` e devolve false. */
   sendMessage: (text: string) => Promise<boolean>;
+  /** Formulário: salva o lead direto (Leads + ClickUp), sem IA. Devolve a mensagem de erro, ou null se salvou. */
+  submitLead: (interest: string) => Promise<string | null>;
 };
 
 const VeronicaChatContext = createContext<VeronicaChatContextValue | null>(null);
 
 export function VeronicaChatProvider({ children }: { children: ReactNode }) {
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
+  const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState("");
@@ -85,6 +90,29 @@ export function VeronicaChatProvider({ children }: { children: ReactNode }) {
     }),
     [visitor],
   );
+
+  async function submitLead(interest: string): Promise<string | null> {
+    const fallback = "Não conseguimos salvar seu pedido agora. Tente de novo em instantes.";
+    try {
+      const response = await fetch(`${apiUrl}/public/agents/${veronicaAgentId}/form-lead`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId,
+          name: visitor.name.trim(),
+          company: visitor.company.trim(),
+          phone: visitor.contact.trim(),
+          interest,
+        }),
+      });
+      if (response.ok) return null;
+      return response.status === 429
+        ? "Recebemos muitos pedidos desta rede. Tente de novo mais tarde."
+        : fallback;
+    } catch {
+      return fallback;
+    }
+  }
 
   async function sendMessage(text: string): Promise<boolean> {
     const message = text.trim();
@@ -196,6 +224,8 @@ export function VeronicaChatProvider({ children }: { children: ReactNode }) {
   }
 
   const value: VeronicaChatContextValue = {
+    isOpen,
+    setIsOpen,
     messages,
     input,
     setInput,
@@ -204,6 +234,7 @@ export function VeronicaChatProvider({ children }: { children: ReactNode }) {
     visitor,
     setVisitor,
     sendMessage,
+    submitLead,
   };
 
   return <VeronicaChatContext.Provider value={value}>{children}</VeronicaChatContext.Provider>;
