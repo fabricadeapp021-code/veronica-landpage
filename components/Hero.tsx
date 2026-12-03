@@ -1,4 +1,4 @@
-import Image from "next/image";
+import HeroDemo from "./HeroDemo";
 import OpenChatButton from "./OpenChatButton";
 
 export default function Hero() {
@@ -23,23 +23,7 @@ export default function Hero() {
           <p className="mt-6 text-sm text-ink-soft">API oficial do WhatsApp. Conta em nome da sua empresa.</p>
         </div>
 
-        <div className="relative mx-auto w-full max-w-md py-10">
-          <div aria-hidden className="absolute left-1/2 top-1/2 aspect-square w-[105%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#dde8fb]" />
-          <div className="relative space-y-4">
-            <p className="mx-auto w-fit rounded-full bg-white px-4 py-1.5 text-sm font-medium shadow-sm">Nova mensagem no WhatsApp, 22h14</p>
-            <div className="mr-8">
-              <p className="rounded-2xl rounded-bl-sm bg-white px-5 py-4 shadow-md">Oi! Vocês têm apartamento de 2 quartos na Barra?</p>
-              <p className="mt-1.5 pl-1 text-sm text-ink-soft">Cliente</p>
-            </div>
-            <div className="ml-8">
-              <p className="rounded-2xl rounded-br-sm bg-wa-bubble px-5 py-4 shadow-md">Temos sim! É para morar ou investir? Já separo as opções do catálogo.</p>
-              <p className="mt-1.5 flex items-center justify-end gap-2 text-sm text-ink-soft">
-                Ranny, agente de IA
-                <Image src="/agents/ranny.jpg" alt="" width={28} height={28} className="h-7 w-7 rounded-full object-cover" />
-              </p>
-            </div>
-          </div>
-        </div>
+        <HeroDemo />
       </div>
     </section>
   );

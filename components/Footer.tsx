@@ -1,13 +1,14 @@
 import Logo from "./Logo";
 import { SOLUTIONS, solutionPath } from "@/lib/solutions";
+import { DOMAINS, PRODUCTS, productPath } from "@/lib/products";
 
 export default function Footer() {
   // Só entra item com destino real. Blog e páginas legais voltam quando existirem.
   const links: Record<string, { label: string; href: string }[]> = {
-    Produto: [
-      { label: "Exemplo", href: "/#exemplo" },
-      { label: "WhatsApp oficial", href: "/#whatsapp" },
-      { label: "Integrações", href: "/#integracoes" },
+    Produtos: [
+      ...PRODUCTS.map((p) => ({ label: p.menuLabel, href: productPath(p) })),
+      ...DOMAINS.map((p) => ({ label: `Domínio ${p.menuLabel}`, href: productPath(p) })),
+      { label: "Tecnologia", href: "/tecnologia/" },
       { label: "Preços", href: "/#pricing" },
     ],
     "Soluções": SOLUTIONS.map((s) => ({ label: s.menuLabel, href: solutionPath(s.slug) })),
