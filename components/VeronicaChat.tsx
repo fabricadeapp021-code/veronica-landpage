@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef } from "react";
-import { Bot, Loader2, Send } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
 import MarkdownRenderer from "./MarkdownRenderer";
 import { useVeronicaChat } from "@/contexts/veronica-chat-context";
 
@@ -32,29 +32,24 @@ export default function VeronicaChat() {
   }
 
   return (
-    <div className="relative w-full max-w-[380px] lg:max-w-[420px]">
-      <div className="absolute -top-4 right-6 z-10 rounded-lg border border-green-500/20 bg-green-500/10 px-3 py-2 text-xs font-semibold text-green-300 shadow-lg shadow-green-500/10">
-        Online 24/7
-      </div>
-
-      <div className="overflow-hidden rounded-[28px] border border-white/10 bg-[#10111d] shadow-2xl shadow-brand-600/20">
-        <div className="flex items-center justify-between border-b border-white/10 bg-[#15172a] px-4 py-3">
+    <div className="relative w-full max-w-[420px]">
+      <div className="overflow-hidden rounded-xl border border-line bg-white shadow-lg">
+        <div className="flex items-center justify-between bg-ink px-4 py-3">
           <div className="flex items-center gap-3">
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-accent-500 text-sm font-black text-white">
+            <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
               V
-              <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#15172a] bg-green-400" />
+              <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-ink bg-green-400" />
             </div>
             <div>
               <p className="text-sm font-bold text-white">Verônica</p>
-              <p className="text-xs text-green-300">Atendente 24/7 da Verônica IA</p>
+              <p className="text-xs text-white/80">Atendente de IA</p>
             </div>
           </div>
-          <Bot className="h-5 w-5 text-brand-300" />
         </div>
 
         <div
           ref={messagesContainerRef}
-          className="h-[390px] space-y-3 overflow-y-auto bg-[#090a14] px-3 py-4"
+          className="h-[345px] space-y-3 overflow-y-auto bg-paper px-3 py-4"
         >
           {messages.map((message, index) => (
             <div
@@ -62,17 +57,12 @@ export default function VeronicaChat() {
               className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
             >
               <div
-                className={`max-w-[86%] whitespace-pre-line rounded-2xl px-3 py-2 text-[12px] leading-relaxed shadow-sm ${
+                className={`max-w-[86%] whitespace-pre-line rounded-2xl px-3 py-2 text-sm leading-relaxed ${
                   message.role === "user"
                     ? "rounded-tr-sm bg-brand-600 text-white"
-                    : "rounded-tl-sm border border-white/10 bg-[#1a1d30] text-gray-200"
+                    : "rounded-tl-sm border border-line bg-white text-ink"
                 }`}
               >
-                {message.role === "assistant" && (
-                  <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-300">
-                    Verônica
-                  </p>
-                )}
                 {message.role === "assistant" ? (
                   <MarkdownRenderer content={message.content} />
                 ) : (
@@ -82,50 +72,55 @@ export default function VeronicaChat() {
             </div>
           ))}
 
+          {messages.length === 1 && (
+            <div className="space-y-2 pt-2">
+              <p className="text-sm text-ink-soft">Comece por uma pergunta:</p>
+              {quickPrompts.map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  onClick={() => void sendMessage(prompt)}
+                  disabled={isSending}
+                  className="block w-full rounded-md border border-brand-600 bg-white px-4 py-2.5 text-left text-sm font-semibold text-brand-600 transition-colors hover:bg-brand-600 hover:text-white disabled:opacity-60"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+          )}
+
           {/* Some assim que o primeiro pedaço de texto chega (streaming real) — a
               última mensagem já vira a resposta da Veronica sendo escrita ao vivo,
               em vez de continuar mostrando "digitando" por cima dela. */}
           {isSending && messages[messages.length - 1]?.role !== "assistant" && (
             <div className="flex justify-start">
-              <div className="flex items-center gap-2 rounded-2xl rounded-tl-sm border border-white/10 bg-[#1a1d30] px-3 py-2 text-xs text-gray-300">
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-brand-300" />
+              <div className="flex items-center gap-2 rounded-2xl rounded-tl-sm border border-line bg-white px-3 py-2 text-sm text-ink-soft">
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-brand-600" />
                 digitando
               </div>
             </div>
           )}
         </div>
 
-        <div className="border-t border-white/10 bg-[#10111d] p-3">
-          <div className="mb-3 flex flex-wrap gap-2">
-            {quickPrompts.map((prompt) => (
-              <button
-                key={prompt}
-                onClick={() => void sendMessage(prompt)}
-                disabled={isSending}
-                className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium text-gray-300 transition hover:border-brand-400/40 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {prompt}
-              </button>
-            ))}
-          </div>
-
+        <div className="border-t border-line bg-white p-3">
           <form onSubmit={handleSubmit} className="flex items-center gap-2">
             <input
               value={input}
               onChange={(event) => setInput(event.target.value)}
               placeholder="Pergunte para a Verônica"
-              className="min-w-0 flex-1 rounded-xl border border-white/10 bg-[#1a1d30] px-3 py-3 text-sm text-white outline-none placeholder:text-gray-600 focus:border-brand-400/60"
+              aria-label="Mensagem para a Verônica"
+              className="min-w-0 flex-1 rounded-md border border-line bg-white px-3 py-2.5 text-base text-ink placeholder:text-ink-soft"
             />
             <button
               type="submit"
               disabled={isSending || !input.trim()}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white transition hover:bg-brand-500 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-brand-600 text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
               aria-label="Enviar mensagem"
             >
               {isSending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
             </button>
           </form>
-          {error && <p className="mt-2 text-xs text-red-300">{error}</p>}
+          {error && <p className="mt-2 text-xs text-red-700">{error}</p>}
         </div>
       </div>
     </div>
