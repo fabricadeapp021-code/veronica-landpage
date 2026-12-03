@@ -51,7 +51,9 @@ type VeronicaChatContextValue = {
   visitor: Visitor;
   setVisitor: Dispatch<SetStateAction<Visitor>>;
   /** true só quando a API respondeu de verdade; falha vira `error` e devolve false. */
-  sendMessage: (text: string, source?: "form") => Promise<boolean>;
+  sendMessage: (text: string) => Promise<boolean>;
+  /** Formulário: salva o lead direto (Leads + ClickUp), sem IA. Devolve a mensagem de erro, ou null se salvou. */
+  submitLead: (interest: string) => Promise<string | null>;
 };
 
 const VeronicaChatContext = createContext<VeronicaChatContextValue | null>(null);
@@ -89,7 +91,30 @@ export function VeronicaChatProvider({ children }: { children: ReactNode }) {
     [visitor],
   );
 
-  async function sendMessage(text: string, source?: "form"): Promise<boolean> {
+  async function submitLead(interest: string): Promise<string | null> {
+    const fallback = "Não conseguimos salvar seu pedido agora. Tente de novo em instantes.";
+    try {
+      const response = await fetch(`${apiUrl}/public/agents/${veronicaAgentId}/form-lead`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionId,
+          name: visitor.name.trim(),
+          company: visitor.company.trim(),
+          phone: visitor.contact.trim(),
+          interest,
+        }),
+      });
+      if (response.ok) return null;
+      return response.status === 429
+        ? "Recebemos muitos pedidos desta rede. Tente de novo mais tarde."
+        : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  async function sendMessage(text: string): Promise<boolean> {
     const message = text.trim();
     if (!message || isSending) return false;
 
@@ -107,8 +132,6 @@ export function VeronicaChatProvider({ children }: { children: ReactNode }) {
           message,
           sessionId,
           visitor: visitorPayload,
-          // Só o formulário manda: a API garante o card do lead no CRM.
-          source,
           history: nextMessages.slice(-8),
         }),
       });
@@ -211,6 +234,7 @@ export function VeronicaChatProvider({ children }: { children: ReactNode }) {
     visitor,
     setVisitor,
     sendMessage,
+    submitLead,
   };
 
   return <VeronicaChatContext.Provider value={value}>{children}</VeronicaChatContext.Provider>;

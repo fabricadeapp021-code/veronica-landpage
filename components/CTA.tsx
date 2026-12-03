@@ -22,7 +22,8 @@ function formatWhatsApp(value: string) {
 }
 
 export default function CTA() {
-  const { visitor, setVisitor, sendMessage, isSending, error } = useVeronicaChat();
+  const { visitor, setVisitor, submitLead, setIsOpen } = useVeronicaChat();
+  const [isSaving, setIsSaving] = useState(false);
   const [role, setRole] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
@@ -52,10 +53,12 @@ export default function CTA() {
     }
 
     setFormError("");
-    void sendMessage(
-      `Olá! Sou ${name}, da empresa ${company}, e quero um agente de IA para: ${role}. Meu WhatsApp é ${visitor.contact}.`,
-      "form",
-    ).then((delivered) => setSubmitted(delivered));
+    setIsSaving(true);
+    void submitLead(role).then((problem) => {
+      setIsSaving(false);
+      if (problem) setFormError(problem);
+      else setSubmitted(true);
+    });
   }
 
   return (
@@ -63,13 +66,16 @@ export default function CTA() {
       <div className="wrap grid items-start gap-10 lg:grid-cols-2">
         <div className="space-y-5">
           <h2 className="h2 !text-white">Conte qual trabalho você quer entregar ao agente</h2>
-          <p className="max-w-md text-lg">A Verônica, nossa atendente de IA, responde na hora, aqui mesmo no site.</p>
+          <p className="max-w-md text-lg">Preencha e vamos te chamar no WhatsApp. Se preferir, fale agora com a Verônica, nossa atendente de IA, no chat do site.</p>
         </div>
         <div className="rounded-lg bg-white p-6 text-ink sm:p-8">
           {submitted ? (
             <div className="space-y-3" role="status">
-              <p className="text-xl font-bold">Pedido enviado</p>
-              <p className="text-ink-soft">A Verônica já respondeu. Abra o chat no canto da tela para continuar.</p>
+              <p className="text-xl font-bold">Recebemos seu pedido, {visitor.name.trim()}!</p>
+              <p className="text-ink-soft">Vamos te chamar no WhatsApp {visitor.contact}.</p>
+              <button type="button" onClick={() => setIsOpen(true)} className="btn w-full">
+                Falar com a Verônica agora
+              </button>
               <button
                 type="button"
                 onClick={() => { setSubmitted(false); setRole(""); setFormError(""); }}
@@ -122,10 +128,10 @@ export default function CTA() {
                   {roleOptions.map((opt) => <option key={opt} value={opt}>{opt}</option>)}
                 </select>
               </label>
-              {(formError || error) && <p role="alert" className="font-medium text-red-700">{formError || error}</p>}
-              <button type="submit" disabled={isSending} className="btn w-full gap-2 disabled:opacity-60">
-                {isSending && <Loader2 className="h-5 w-5 animate-spin" />}
-                {isSending ? "Enviando..." : "Pedir demonstração"}
+              {formError && <p role="alert" className="font-medium text-red-700">{formError}</p>}
+              <button type="submit" disabled={isSaving} className="btn w-full gap-2 disabled:opacity-60">
+                {isSaving && <Loader2 className="h-5 w-5 animate-spin" />}
+                {isSaving ? "Enviando..." : "Pedir demonstração"}
               </button>
             </form>
           )}
