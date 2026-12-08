@@ -1,0 +1,65 @@
+# Monta o site estático e envia por FTP para a Hostinger (veronica-ai.com.br).
+#
+# Quando roda:
+# - a cada merge na main;
+# - terça e sexta às 10h30 e 16h30 (São Paulo), depois do robô do blog na API
+#   (escreve às 9h e, se nada sair, tenta de novo às 15h);
+# - à mão, em Actions → "Publicar site" → Run workflow (ex.: depois de tirar
+#   um artigo do ar).
+#
+# Segredos do repositório: FTP_SERVER (só o IP/host, sem ftp://), FTP_USERNAME,
+# FTP_PASSWORD. O usuário FTP já entra na pasta do site: o envio vai para a raiz.
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 13 * * 2,5"
+    - cron: "30 19 * * 2,5"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_OPENCLAW_API_URL: https://api-veronica.caprover.veronica-ai.com.br
+      # API fora do ar derruba o build: nunca publicar o blog vazio.
+      BLOG_REQUIRE_API: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - run: npm run build
+
+      - name: Conferir o build
+        run: |
+          test -f out/index.html
+          test -f out/blog/index.html
+          test -f out/sitemap.xml
+          # O chat precisa apontar para a API de produção, nunca para 127.0.0.1 sozinho.
+          grep -rq "api-veronica.caprover.veronica-ai.com.br" out/_next/static/chunks
+          echo "Artigos no sitemap: $(grep -c '/blog/[a-z0-9-]*/</loc>' out/sitemap.xml || true)"
+
+      - name: Enviar por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          local-dir: ./out/
+          server-dir: ./

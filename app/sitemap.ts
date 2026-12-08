@@ -4,7 +4,7 @@ import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 import { DOMAINS, PRODUCTS, productPath } from "@/lib/products";
 import { BLOG_PATH, getPosts, postPath } from "@/lib/blog";
 
-export const revalidate = 300;
+export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = ["/", "/tecnologia/", BLOG_PATH, ...PRODUCTS.map(productPath), ...DOMAINS.map(productPath), ...SOLUTIONS.map((s) => solutionPath(s.slug))].map((path) => ({ url: `${SITE_URL}${path}` }));

@@ -1,7 +1,7 @@
 import { BLOG_PATH, getPosts, postPath } from "@/lib/blog";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-export const revalidate = 300;
+export const dynamic = "force-static";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

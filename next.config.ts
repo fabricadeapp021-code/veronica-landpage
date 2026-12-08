@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Roda como servidor no CapRover (antes: export estático por FTP na Hostinger).
-  // O blog lê artigos da API e se atualiza sozinho, sem build novo.
-  output: "standalone",
+  // Site estático na Hostinger. O GitHub Actions monta e envia por FTP a cada
+  // merge e na terça/sexta, depois do robô do blog (.github/workflows).
+  output: "export",
   // Mantém as URLs com barra final que já estão indexadas (/solucoes/x/).
   trailingSlash: true,
   images: {

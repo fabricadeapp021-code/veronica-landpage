@@ -1,15 +1,15 @@
 import { Marked } from "marked";
 
 /**
- * Artigos do blog, lidos da API da Verônica (`GET /public/blog/posts`), que o
- * blog-autopilot alimenta sozinho na terça e na sexta. A página guarda o
- * resultado por REVALIDATE segundos: artigo novo aparece em minutos, sem
- * build nem deploy. Se a API falhar, o blog mostra o que já tinha (ou vazio),
- * nunca derruba o site.
+ * Artigos do blog, lidos da API da Verônica (`GET /public/blog/posts`) na hora
+ * do build. O blog-autopilot publica terça e sexta; o GitHub Actions monta o
+ * site depois e envia por FTP para a Hostinger.
+ *
+ * Com BLOG_REQUIRE_API=true (CI), API fora do ar derruba o build: melhor não
+ * publicar do que publicar o blog vazio e apagar os artigos do servidor.
  */
 
-/** Segundos de cache das páginas do blog. */
-export const REVALIDATE = 300;
+const REQUIRE_API = process.env.BLOG_REQUIRE_API === "true";
 
 const API_URL = (
   process.env.BLOG_API_URL ||
@@ -71,14 +71,16 @@ type ApiPost = ApiSummary & { markdown: string; cta?: string; sources?: BlogSour
 async function api<T>(path: string): Promise<T | null> {
   try {
     const res = await fetch(`${API_URL}${path}`, {
-      next: { revalidate: REVALIDATE, tags: ["blog"] },
-      signal: AbortSignal.timeout(8000),
+      cache: "force-cache",
+      signal: AbortSignal.timeout(15000),
     });
     if (res.status === 404) return null;
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return (await res.json()) as T;
   } catch (error) {
-    console.error(`[blog] ${path}: ${(error as Error).message}`);
+    const message = `[blog] ${API_URL}${path}: ${(error as Error).message}`;
+    if (REQUIRE_API) throw new Error(message);
+    console.error(message);
     return null;
   }
 }

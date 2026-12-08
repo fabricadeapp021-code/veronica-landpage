@@ -6,9 +6,6 @@ import VeronicaChatBubble from "@/components/VeronicaChatBubble";
 import { BLOG_PATH, CLUSTER_LABELS, formatDate, getPosts, postPath } from "@/lib/blog";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
 
-// Artigo novo aparece em até 5 minutos (mesmo valor de REVALIDATE em lib/blog).
-export const revalidate = 300;
-
 const TITLE = "Blog: IA na empresa, atendimento e vendas | Verônica IA";
 const DESCRIPTION =
   "Artigos práticos sobre agentes de IA, atendimento no WhatsApp, MCP, RAG, custo de IA e como colocar IA para trabalhar na sua empresa.";

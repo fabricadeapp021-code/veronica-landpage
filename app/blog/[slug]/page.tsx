@@ -10,12 +10,13 @@ import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Artigo publicado depois do build é gerado na primeira visita e guardado.
-export const dynamicParams = true;
-export const revalidate = 300;
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return (await getPosts()).map(({ slug }) => ({ slug }));
+  const posts = await getPosts();
+  // O export estático recusa lista vazia. Sem artigo, gera um caminho
+  // fantasma que cai no notFound() e não entra no sitemap.
+  return posts.length ? posts.map(({ slug }) => ({ slug })) : [{ slug: "_vazio" }];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
