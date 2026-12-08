@@ -1,116 +1,133 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Menu, X, Zap } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
+import Logo from "./Logo";
+import ProductIcon from "./ProductIcon";
+import { DOMAINS, PRODUCTS, productPath, type InfoPage } from "@/lib/products";
+import { DOCS_URL } from "@/lib/site";
 
 const panelLoginUrl =
   process.env.NEXT_PUBLIC_PANEL_LOGIN_URL ||
   "https://painel.veronica-ai.com.br/auth/login";
 
 const navLinks = [
-  { label: "Produto", href: "#features" },
-  { label: "Como Funciona", href: "#how-it-works" },
-  { label: "Casos de Uso", href: "#use-cases" },
-  { label: "Deploy", href: "#deployment" },
-  { label: "Preços", href: "#pricing" },
+  { label: "Exemplo", href: "/#exemplo" },
+  { label: "Tecnologia", href: "/tecnologia/" },
+  { label: "Blog", href: "/blog/" },
+  { label: "Documentação", href: DOCS_URL },
+  { label: "Preços", href: "/#pricing" },
 ];
 
+/** Link para outro site (documentação) abre em outra aba. */
+const external = (href: string) =>
+  href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {};
+
+function MenuItem({ p, onPick }: { p: InfoPage; onPick?: () => void }) {
+  return (
+    <a href={productPath(p)} onClick={onPick} className="group flex items-start gap-3 rounded-lg p-2 hover:bg-paper">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-line bg-white text-ink group-hover:border-brand-600 group-hover:text-brand-600">
+        <ProductIcon name={p.icon} className="h-5 w-5" />
+      </span>
+      <span className="leading-tight">
+        <span className="flex items-center gap-2 font-semibold">
+          {p.menuLabel}
+          {p.badge && <span className="rounded-full bg-sun px-2 py-0.5 text-[0.7rem] font-semibold">{p.badge}</span>}
+        </span>
+        <span className="mt-1 block text-sm text-ink-soft">{p.tagline}</span>
+      </span>
+    </a>
+  );
+}
+
+function ProductsPanel({ onPick }: { onPick?: () => void }) {
+  return (
+    <div className="grid gap-8 lg:grid-cols-[1fr_1fr_0.8fr]">
+      <div>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink-soft">Produtos</p>
+        <div className="space-y-1">{PRODUCTS.map((p) => <MenuItem key={p.slug} p={p} onPick={onPick} />)}</div>
+      </div>
+      <div>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink-soft">Domínios da Verônica IA</p>
+        <div className="space-y-1">{DOMAINS.map((p) => <MenuItem key={p.slug} p={p} onPick={onPick} />)}</div>
+        <p className="mt-3 px-2 text-sm text-ink-soft">Equipes de IA prontas por área. Novos domínios em breve.</p>
+      </div>
+      <div className="rounded-xl bg-paper p-5">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink-soft">Por dentro</p>
+        <a href="/tecnologia/" onClick={onPick} className="block font-semibold hover:text-brand-600">Tecnologia</a>
+        <p className="mt-1 text-sm text-ink-soft">RAG, MCP, agentes que trabalham juntos (A2A) e guardrails, em linguagem simples.</p>
+        <a href="/#integracoes" onClick={onPick} className="mt-4 block font-semibold hover:text-brand-600">Integrações</a>
+        <p className="mt-1 text-sm text-ink-soft">WhatsApp oficial, Google, ClickUp, HubSpot e outras.</p>
+        <a href={DOCS_URL} target="_blank" rel="noopener" onClick={onPick} className="mt-4 block font-semibold hover:text-brand-600">Documentação</a>
+        <p className="mt-1 text-sm text-ink-soft">Guias de uso do painel e referência da API.</p>
+      </div>
+    </div>
+  );
+}
+
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [products, setProducts] = useState(false);
+  const desktopRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!products) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setProducts(false);
+    const onClick = (e: MouseEvent) => {
+      if (desktopRef.current && !desktopRef.current.contains(e.target as Node)) setProducts(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClick);
+    };
+  }, [products]);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#08080f]/90 backdrop-blur-xl border-b border-white/5"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center shadow-lg shadow-brand-500/30 group-hover:shadow-brand-500/50 transition-shadow">
-              <Zap className="w-4 h-4 text-white" />
-            </div>
-            <span className="font-bold text-lg tracking-tight">
-              <span className="text-white">Verônica</span>
-              <span className="gradient-text"> IA</span>
-            </span>
-          </a>
-
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm text-gray-400 hover:text-white transition-colors font-medium"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            <a
-              href={panelLoginUrl}
-              className="text-sm text-gray-400 hover:text-white transition-colors font-medium"
-            >
-              Entrar
-            </a>
-            <a
-              href="#contact"
-              className="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold transition-all hover:shadow-lg hover:shadow-brand-500/30"
-            >
-              Começar Agora
-            </a>
-          </div>
-
-          {/* Mobile menu button */}
+    <header className="fixed inset-x-0 top-0 z-50 bg-paper">
+      <div ref={desktopRef} className="wrap relative flex h-16 items-center justify-between">
+        <a href="/"><Logo /></a>
+        <nav aria-label="Principal" className="hidden items-center gap-8 text-[0.95rem] lg:flex">
           <button
-            className="md:hidden text-gray-400 hover:text-white"
-            onClick={() => setMobileOpen(!mobileOpen)}
+            type="button"
+            onClick={() => setProducts(!products)}
+            aria-expanded={products}
+            aria-controls="painel-produtos"
+            className={`flex items-center gap-1 font-medium hover:text-brand-600 ${products ? "text-brand-600" : ""}`}
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            Produtos
+            <ChevronDown aria-hidden className={`h-4 w-4 transition-transform ${products ? "rotate-180" : ""}`} />
           </button>
+          {navLinks.map((l) => <a key={l.href} href={l.href} {...external(l.href)} className="font-medium hover:text-brand-600">{l.label}</a>)}
+        </nav>
+        <div className="hidden items-center gap-5 lg:flex">
+          <a href={panelLoginUrl} className="font-medium hover:text-brand-600">Entrar</a>
+          <a href="#contact" className="btn !px-5 !py-2.5 text-sm">Pedir demonstração</a>
         </div>
+        <button type="button" className="p-2 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Fechar menu" : "Abrir menu"}>
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+
+        {products && (
+          <div id="painel-produtos" className="absolute inset-x-5 top-full mt-2 hidden rounded-2xl border border-line bg-white p-6 shadow-xl sm:inset-x-8 lg:block">
+            <ProductsPanel onPick={() => setProducts(false)} />
+          </div>
+        )}
       </div>
 
-      {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="md:hidden bg-[#0d0d1f] border-t border-white/5 px-4 py-4 space-y-3">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="block text-gray-400 hover:text-white py-2 text-sm font-medium"
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            className="block w-full text-center px-4 py-2.5 rounded-lg bg-brand-600 text-white text-sm font-semibold mt-2"
-          >
-            Começar Agora
-          </a>
-          <a
-            href={panelLoginUrl}
-            className="block text-center text-gray-400 hover:text-white py-2 text-sm font-medium"
-          >
-            Entrar
-          </a>
-        </div>
+      {open && (
+        <nav aria-label="Menu" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-line bg-white py-4 lg:hidden">
+          <div className="wrap space-y-6">
+            <ProductsPanel onPick={() => setOpen(false)} />
+            <div className="flex flex-col gap-1 border-t border-line pt-4">
+              {[...navLinks, { label: "Entrar", href: panelLoginUrl }].map((l) => (
+                <a key={l.href} href={l.href} {...external(l.href)} onClick={() => setOpen(false)} className="py-2.5 font-medium">{l.label}</a>
+              ))}
+              <a href="#contact" onClick={() => setOpen(false)} className="btn mt-2">Pedir demonstração</a>
+            </div>
+          </div>
+        </nav>
       )}
     </header>
   );

@@ -1,36 +1,21 @@
 import type { Metadata } from "next";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { VeronicaChatProvider } from "@/contexts/veronica-chat-context";
 
+// next/font hospeda a fonte no próprio site: nenhuma requisição ao Google na visita.
+const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+
 export const metadata: Metadata = {
-  title: "Verônica IA — Funcionários de IA para sua Empresa",
-  description:
-    "Contrate funcionários de IA que atendem seus clientes pelo WhatsApp com memória, workflows, voz e ferramentas integradas. A força de trabalho do futuro, disponível hoje.",
-  keywords: [
-    "AI employees",
-    "WhatsApp AI",
-    "Inteligência Artificial",
-    "Funcionários IA",
-    "Automação empresarial",
-    "Agentes de IA",
-    "Atendimento WhatsApp",
-  ],
-  openGraph: {
-    title: "Verônica IA — Funcionários de IA para sua Empresa",
-    description:
-      "Contrate funcionários de IA que atendem seus clientes pelo WhatsApp com memória, workflows e ferramentas integradas.",
-    type: "website",
-  },
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className="dark">
-      <body className="bg-[#08080f] text-white antialiased">
+    <html lang="pt-BR" className={sans.variable}>
+      <body className="bg-white font-sans text-ink antialiased">
         <VeronicaChatProvider>{children}</VeronicaChatProvider>
       </body>
     </html>

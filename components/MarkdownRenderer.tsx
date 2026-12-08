@@ -45,7 +45,7 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
 
         // Add list item with inline formatting
         currentList.push(
-          <li key={`item-${i}`} className="text-gray-200 leading-relaxed">
+          <li key={`item-${i}`} className="leading-relaxed">
             {renderInlineFormatting(itemContent)}
           </li>
         );
@@ -81,7 +81,7 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
               `h${Math.min(level, 6)}`,
               {
                 key: `header-${i}`,
-                className: `${sizeClasses} font-bold text-white mt-3 mb-2`
+                className: `${sizeClasses} font-bold mt-3 mb-2`
               },
               renderInlineFormatting(headerContent)
             );
@@ -90,7 +90,7 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
         } else {
           // Regular paragraph
           elements.push(
-            <p key={`p-${i}`} className="text-gray-200 leading-relaxed mb-2">
+            <p key={`p-${i}`} className="leading-relaxed mb-2">
               {renderInlineFormatting(trimmedLine)}
             </p>
           );
@@ -118,7 +118,7 @@ export default function MarkdownRenderer({ content, className = "" }: MarkdownRe
     processed = processed.replace(/\*(.*?)\*/g, '<em>$1</em>');
     
     // Handle inline code
-    processed = processed.replace(/`(.*?)`/g, '<code class="bg-gray-800 px-1 py-0.5 rounded text-xs">$1</code>');
+    processed = processed.replace(/`(.*?)`/g, '<code class="bg-paper px-1 py-0.5 rounded text-xs">$1</code>');
     
     return <span dangerouslySetInnerHTML={{ __html: processed }} />;
   };

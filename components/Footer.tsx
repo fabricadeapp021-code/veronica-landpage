@@ -1,69 +1,45 @@
-import { Zap } from "lucide-react";
+import Logo from "./Logo";
+import { SOLUTIONS, solutionPath } from "@/lib/solutions";
+import { DOMAINS, PRODUCTS, productPath } from "@/lib/products";
+import { DOCS_URL } from "@/lib/site";
 
 export default function Footer() {
-  // Só entra item com destino real. Blog e páginas legais voltam quando existirem.
+  // Só entra item com destino real. Páginas legais voltam quando existirem.
   const links: Record<string, { label: string; href: string }[]> = {
-    Produto: [
-      { label: "Funcionalidades", href: "#features" },
-      { label: "Como Funciona", href: "#how-it-works" },
-      { label: "Casos de Uso", href: "#use-cases" },
-      { label: "Preços", href: "#pricing" },
+    Produtos: [
+      ...PRODUCTS.map((p) => ({ label: p.menuLabel, href: productPath(p) })),
+      ...DOMAINS.map((p) => ({ label: `Domínio ${p.menuLabel}`, href: productPath(p) })),
+      { label: "Tecnologia", href: "/tecnologia/" },
+      { label: "Preços", href: "/#pricing" },
     ],
+    "Soluções": SOLUTIONS.map((s) => ({ label: s.menuLabel, href: solutionPath(s.slug) })),
     Empresa: [
-      { label: "Contato", href: "#contact" },
+      { label: "Blog", href: "/blog/" },
+      { label: "Documentação", href: DOCS_URL },
+      { label: "Contato", href: "/#contact" },
       { label: "suporte@veronica-ai.com.br", href: "mailto:suporte@veronica-ai.com.br" },
     ],
   };
 
   return (
-    <footer className="border-t border-white/5 bg-white/[0.01] py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {/* Brand */}
-          <div className="lg:col-span-2 space-y-4">
-            <a href="#" className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center">
-                <Zap className="w-4 h-4 text-white" />
-              </div>
-              <span className="font-bold text-lg tracking-tight">
-                <span className="text-white">Verônica</span>
-                <span className="gradient-text"> IA</span>
-              </span>
-            </a>
-            <p className="text-gray-500 text-sm leading-relaxed max-w-xs">
-              AI Workforce Operating System. Contrate funcionários de IA que
-              trabalham pelo WhatsApp, com memória, workflows e integração total
-              ao seu negócio.
-            </p>
+    <footer className="bg-ink py-14 text-white">
+      <div className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.4fr]">
+        <div className="space-y-3">
+          <Logo className="text-white" />
+          <p className="max-w-xs text-white/80">Funcionários de IA que atendem no WhatsApp da sua empresa.</p>
+        </div>
+        {Object.entries(links).map(([category, items]) => (
+          <div key={category}>
+            <h2 className="font-bold">{category}</h2>
+            <ul className="mt-3 space-y-2">
+              {items.map((item) => (
+                <li key={item.label}><a href={item.href} {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="text-white/80 hover:text-white hover:underline">{item.label}</a></li>
+              ))}
+            </ul>
           </div>
-
-          {/* Links */}
-          {Object.entries(links).map(([category, items]) => (
-            <div key={category} className="space-y-4">
-              <h4 className="text-white font-semibold text-sm">{category}</h4>
-              <ul className="space-y-2.5">
-                {items.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className="text-gray-500 hover:text-gray-300 text-sm transition-colors"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* Bottom bar */}
-        <div className="border-t border-white/5 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-gray-600 text-xs">
-            © 2026 Verônica IA. Todos os direitos reservados.
-          </p>
-        </div>
+        ))}
       </div>
+      <p className="wrap mt-12 text-sm text-white/70">© 2026 Verônica IA. Todos os direitos reservados.</p>
     </footer>
   );
 }
