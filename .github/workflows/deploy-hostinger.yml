@@ -54,15 +54,20 @@ jobs:
           echo "Artigos no sitemap: $(grep -c '/blog/[a-z0-9-]*/</loc>' out/sitemap.xml || true)"
 
       - name: Enviar por FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          # A Hostinger derruba o canal de dados em FTP puro vindo do GitHub
-          # (ECONNRESET); FTPS funciona. O certificado não bate com o IP: loose.
-          protocol: ftps
-          security: loose
-          port: 21
-          local-dir: ./out/
-          server-dir: ./
+        # lftp no lugar do FTP-Deploy-Action, que caía com ECONNRESET no canal
+        # de dados da Hostinger. Envia só o que mudou; não apaga nada do servidor.
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq lftp > /dev/null
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ftp:ssl-allow yes;
+            set ssl:verify-certificate no;
+            set ftp:passive-mode yes;
+            set net:max-retries 3;
+            set net:timeout 30;
+            mirror --reverse --only-newer --no-perms --parallel=4 --verbose=1 ./out/ ./;
+            quit
+          "
