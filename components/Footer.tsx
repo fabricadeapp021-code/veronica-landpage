@@ -3,7 +3,7 @@ import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 import { DOMAINS, PRODUCTS, productPath } from "@/lib/products";
 
 export default function Footer() {
-  // Só entra item com destino real. Blog e páginas legais voltam quando existirem.
+  // Só entra item com destino real. Páginas legais voltam quando existirem.
   const links: Record<string, { label: string; href: string }[]> = {
     Produtos: [
       ...PRODUCTS.map((p) => ({ label: p.menuLabel, href: productPath(p) })),
@@ -13,6 +13,7 @@ export default function Footer() {
     ],
     "Soluções": SOLUTIONS.map((s) => ({ label: s.menuLabel, href: solutionPath(s.slug) })),
     Empresa: [
+      { label: "Blog", href: "/blog/" },
       { label: "Contato", href: "/#contact" },
       { label: "suporte@veronica-ai.com.br", href: "mailto:suporte@veronica-ai.com.br" },
     ],

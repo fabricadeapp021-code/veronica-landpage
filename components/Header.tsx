@@ -13,6 +13,7 @@ const panelLoginUrl =
 const navLinks = [
   { label: "Exemplo", href: "/#exemplo" },
   { label: "Tecnologia", href: "/tecnologia/" },
+  { label: "Blog", href: "/blog/" },
   { label: "Preços", href: "/#pricing" },
 ];
 
