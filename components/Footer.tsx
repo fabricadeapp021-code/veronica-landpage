@@ -1,6 +1,7 @@
 import Logo from "./Logo";
 import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 import { DOMAINS, PRODUCTS, productPath } from "@/lib/products";
+import { DOCS_URL } from "@/lib/site";
 
 export default function Footer() {
   // Só entra item com destino real. Páginas legais voltam quando existirem.
@@ -14,6 +15,7 @@ export default function Footer() {
     "Soluções": SOLUTIONS.map((s) => ({ label: s.menuLabel, href: solutionPath(s.slug) })),
     Empresa: [
       { label: "Blog", href: "/blog/" },
+      { label: "Documentação", href: DOCS_URL },
       { label: "Contato", href: "/#contact" },
       { label: "suporte@veronica-ai.com.br", href: "mailto:suporte@veronica-ai.com.br" },
     ],
@@ -31,7 +33,7 @@ export default function Footer() {
             <h2 className="font-bold">{category}</h2>
             <ul className="mt-3 space-y-2">
               {items.map((item) => (
-                <li key={item.label}><a href={item.href} className="text-white/80 hover:text-white hover:underline">{item.label}</a></li>
+                <li key={item.label}><a href={item.href} {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})} className="text-white/80 hover:text-white hover:underline">{item.label}</a></li>
               ))}
             </ul>
           </div>

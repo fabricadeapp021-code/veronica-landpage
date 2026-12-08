@@ -5,6 +5,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import ProductIcon from "./ProductIcon";
 import { DOMAINS, PRODUCTS, productPath, type InfoPage } from "@/lib/products";
+import { DOCS_URL } from "@/lib/site";
 
 const panelLoginUrl =
   process.env.NEXT_PUBLIC_PANEL_LOGIN_URL ||
@@ -14,8 +15,13 @@ const navLinks = [
   { label: "Exemplo", href: "/#exemplo" },
   { label: "Tecnologia", href: "/tecnologia/" },
   { label: "Blog", href: "/blog/" },
+  { label: "Documentação", href: DOCS_URL },
   { label: "Preços", href: "/#pricing" },
 ];
+
+/** Link para outro site (documentação) abre em outra aba. */
+const external = (href: string) =>
+  href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {};
 
 function MenuItem({ p, onPick }: { p: InfoPage; onPick?: () => void }) {
   return (
@@ -52,6 +58,8 @@ function ProductsPanel({ onPick }: { onPick?: () => void }) {
         <p className="mt-1 text-sm text-ink-soft">RAG, MCP, agentes que trabalham juntos (A2A) e guardrails, em linguagem simples.</p>
         <a href="/#integracoes" onClick={onPick} className="mt-4 block font-semibold hover:text-brand-600">Integrações</a>
         <p className="mt-1 text-sm text-ink-soft">WhatsApp oficial, Google, ClickUp, HubSpot e outras.</p>
+        <a href={DOCS_URL} target="_blank" rel="noopener" onClick={onPick} className="mt-4 block font-semibold hover:text-brand-600">Documentação</a>
+        <p className="mt-1 text-sm text-ink-soft">Guias de uso do painel e referência da API.</p>
       </div>
     </div>
   );
@@ -91,7 +99,7 @@ export default function Header() {
             Produtos
             <ChevronDown aria-hidden className={`h-4 w-4 transition-transform ${products ? "rotate-180" : ""}`} />
           </button>
-          {navLinks.map((l) => <a key={l.href} href={l.href} className="font-medium hover:text-brand-600">{l.label}</a>)}
+          {navLinks.map((l) => <a key={l.href} href={l.href} {...external(l.href)} className="font-medium hover:text-brand-600">{l.label}</a>)}
         </nav>
         <div className="hidden items-center gap-5 lg:flex">
           <a href={panelLoginUrl} className="font-medium hover:text-brand-600">Entrar</a>
@@ -114,7 +122,7 @@ export default function Header() {
             <ProductsPanel onPick={() => setOpen(false)} />
             <div className="flex flex-col gap-1 border-t border-line pt-4">
               {[...navLinks, { label: "Entrar", href: panelLoginUrl }].map((l) => (
-                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-2.5 font-medium">{l.label}</a>
+                <a key={l.href} href={l.href} {...external(l.href)} onClick={() => setOpen(false)} className="py-2.5 font-medium">{l.label}</a>
               ))}
               <a href="#contact" onClick={() => setOpen(false)} className="btn mt-2">Pedir demonstração</a>
             </div>
