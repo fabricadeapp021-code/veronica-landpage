@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://veronica-ai.com.br";
 export const SITE_NAME = "Verônica IA";
+/** Documentação pública (Mintlify). Troca aqui quando existir docs.veronica-ai.com.br. */
+export const DOCS_URL = process.env.NEXT_PUBLIC_DOCS_URL || "https://veronica-ia.mintlify.site";
 
 /** Metadados próprios de cada página: título, descrição, canonical e imagem de compartilhamento. */
 export function pageMetadata(input: { title: string; description: string; path: string; image: string }): Metadata {
