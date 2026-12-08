@@ -59,7 +59,10 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
+          # A Hostinger derruba o canal de dados em FTP puro vindo do GitHub
+          # (ECONNRESET); FTPS funciona. O certificado não bate com o IP: loose.
+          protocol: ftps
+          security: loose
           port: 21
           local-dir: ./out/
           server-dir: ./
