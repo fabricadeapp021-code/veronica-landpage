@@ -4,24 +4,23 @@ import Header from "@/components/Header";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 import VeronicaChatBubble from "@/components/VeronicaChatBubble";
-import { BLOG_PATH, CLUSTER_LABELS, formatDate, getPost, getPosts, postPath } from "@/lib/blog";
+import { BLOG_PATH, CLUSTER_LABELS, absoluteUrl, formatDate, getPost, getPosts, postPath } from "@/lib/blog";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
 import { SOLUTIONS, solutionPath } from "@/lib/solutions";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
+// Artigo publicado depois do build é gerado na primeira visita e guardado.
+export const dynamicParams = true;
+export const revalidate = 300;
 
-export function generateStaticParams() {
-  const posts = getPosts();
-  // O export estático do Next recusa lista vazia. Sem artigo, gera um caminho
-  // fantasma que cai no notFound() e não entra no sitemap.
-  return posts.length ? posts.map(({ slug }) => ({ slug })) : [{ slug: "_vazio" }];
+export async function generateStaticParams() {
+  return (await getPosts()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const p = getPost(slug);
+  const p = await getPost(slug);
   if (!p) return {};
   const base = pageMetadata({
     title: p.title,
@@ -34,8 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       ...base.openGraph,
       type: "article",
-      publishedTime: p.date,
-      modifiedTime: p.updated ?? p.date,
+      publishedTime: p.publishedAt,
+      modifiedTime: p.updatedAt ?? p.publishedAt,
       authors: [p.author],
     },
   };
@@ -43,23 +42,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const p = getPost(slug);
+  const p = await getPost(slug);
   if (!p) notFound();
 
   const url = `${SITE_URL}${postPath(p.slug)}`;
   const cta = SOLUTIONS.find((s) => solutionPath(s.slug) === p.cta);
-  const others = getPosts().filter((o) => o.slug !== p.slug).slice(0, 3);
+  const others = (await getPosts()).filter((o) => o.slug !== p.slug).slice(0, 3);
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       headline: p.title,
       description: p.description,
-      datePublished: p.date,
-      dateModified: p.updated ?? p.date,
+      datePublished: p.publishedAt,
+      dateModified: p.updatedAt ?? p.publishedAt,
       mainEntityOfPage: url,
       url,
-      ...(p.image ? { image: `${SITE_URL}${p.image}` } : {}),
+      ...(p.image ? { image: absoluteUrl(SITE_URL, p.image) } : {}),
       author: { "@type": "Organization", name: p.author, url: SITE_URL },
       publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
       inLanguage: "pt-BR",

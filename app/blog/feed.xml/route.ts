@@ -1,14 +1,14 @@
 import { BLOG_PATH, getPosts, postPath } from "@/lib/blog";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-export const dynamic = "force-static";
+export const revalidate = 300;
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** RSS do blog em /blog/feed.xml (gerado no build). */
-export function GET() {
-  const posts = getPosts();
+export async function GET() {
+  const posts = await getPosts();
   const items = posts
     .map((p) => {
       const url = `${SITE_URL}${postPath(p.slug)}`;
@@ -17,7 +17,7 @@ export function GET() {
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <description>${esc(p.description)}</description>
-      <pubDate>${new Date(`${p.date}T12:00:00Z`).toUTCString()}</pubDate>
+      <pubDate>${new Date(p.publishedAt).toUTCString()}</pubDate>
     </item>`;
     })
     .join("\n");
